@@ -4,10 +4,11 @@
   "use strict";
 
   // Root-relative target paths for every page, per locale.
-  // Home/services use clean directory-style paths (no index.html) so the
-  // address bar shows e.g. blackstone-audit.com/ instead of /index.html.
+  // Home/services use clean directory-style paths (no index.html), except the
+  // Russian home: "/" is a server-side 301 to /en/ (see _redirects), so the
+  // Russian homepage is addressed explicitly as index.html.
   var PAGES = {
-    home: { ru: "", en: "en/", uz: "uz/" },
+    home: { ru: "index.html", en: "en/", uz: "uz/" },
     services: { ru: "services/", en: "en/services/", uz: "uz/services/" },
     "audit-assurance": { ru: "services/audit-assurance.html", en: "en/services/audit-assurance.html", uz: "uz/services/audit-assurance.html" },
     tax: { ru: "services/tax.html", en: "en/services/tax.html", uz: "uz/services/tax.html" },

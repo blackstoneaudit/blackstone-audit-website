@@ -1,0 +1,3 @@
+# Default the bare domain to English. Forced (!) so it wins over index.html.
+# The Russian homepage stays reachable at /index.html.
+/  /en/  301!
