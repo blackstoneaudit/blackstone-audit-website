@@ -436,7 +436,10 @@
         var dragVelX = 0, dragVelY = 0;
         var canvasEl = renderer.domElement;
         canvasEl.style.cursor = "grab";
-        canvasEl.style.touchAction = "none";
+        // pan-y: on touch screens a vertical swipe scrolls the page as usual
+        // (the browser takes the gesture over), and only a horizontal drag
+        // spins the globe. "none" here would trap the whole first screen.
+        canvasEl.style.touchAction = "pan-y";
 
         layer.addEventListener("pointerdown", function (evt) {
           isDragging = true;
@@ -487,9 +490,14 @@
         var tagProjected = new THREE.Vector3();
         var tagRect;
 
+        // Don't burn GPU/CPU rendering a globe nobody can see: stop the loop
+        // once the hero has scrolled out of view and restart on return.
+        var heroVisible = true;
+        var rafId = null;
         var clock = new THREE.Clock();
         function animate() {
-          requestAnimationFrame(animate);
+          if (!heroVisible) { rafId = null; return; }
+          rafId = requestAnimationFrame(animate);
           var t = clock.getElapsedTime();
 
           if (isDragging) {
@@ -539,6 +547,12 @@
             p.sprite.material.opacity = 0.15 + 0.75 * fade;
           });
           renderer.render(scene, camera);
+        }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            heroVisible = entries[0].isIntersecting;
+            if (heroVisible && rafId === null) animate();
+          }).observe(container);
         }
         animate();
     }
