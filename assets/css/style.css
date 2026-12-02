@@ -15,6 +15,7 @@
   --color-gray-100: #eceae4;
   --color-gray-300: #c7c5bf;
   --color-gray-500: #8b8a86;
+  --color-gray-600: #6b6a66;
   --color-gray-700: #4a4a48;
 
   --font-heading: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
@@ -1856,4 +1857,97 @@ a.resource-cell:hover::before {
   width: 60px;
   height: 60px;
   background: rgba(201, 162, 75, 0.14);
+}
+
+/* ---------- Accessibility ---------- */
+
+/* Visible keyboard focus. Mouse clicks do not trigger :focus-visible, so the
+   look for pointer users is unchanged. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
+}
+
+#site-header :focus-visible,
+#site-footer :focus-visible,
+.section--dark :focus-visible,
+.hero :focus-visible,
+.cta-band :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Darker gray for small text on light backgrounds (WCAG AA, 4.5:1). */
+.form-note,
+.resource-cell__action.is-soon,
+.standard-link--static .standard-link__title,
+.statement-table thead.cols th,
+.statement-table .statement-secondary,
+.statement-footnote {
+  color: var(--color-gray-600);
+}
+
+/* Fallback navigation shown only when JavaScript is unavailable. */
+.noscript-nav {
+  padding: 14px 24px;
+  background: var(--color-black);
+  color: var(--color-gray-300);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.noscript-nav a {
+  color: var(--color-white);
+  margin-right: 14px;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  #site-header,
+  #site-footer,
+  .skip-link,
+  .cursor-dot,
+  .cursor-ring,
+  .hero__globe-layer,
+  .footprint,
+  .cta-band,
+  .client-marquee {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .hero,
+  .section--dark {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .hero h1,
+  .hero p,
+  .section--dark h1,
+  .section--dark h2,
+  .section--dark h3,
+  .section--dark p {
+    color: #000 !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+
+  /* Scroll-reveal sets inline opacity/transform; force content visible. */
+  main * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
