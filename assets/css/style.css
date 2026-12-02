@@ -1951,3 +1951,46 @@ summary:focus-visible,
     transform: none !important;
   }
 }
+
+/* ---------- First-load behaviour ---------- */
+
+/* Reserve the header's height until layout.js fills it, so the page does not
+   jump down when the navigation appears. Values match the rendered header. */
+#site-header {
+  min-height: 87px;
+}
+
+/* Narrow desktops wrap the header's button text onto two lines. */
+@media (max-width: 1090px) {
+  #site-header {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 900px) {
+  #site-header {
+    min-height: 70px;
+  }
+}
+
+/* The homepage hides the flat fallback map from first paint while the 3D globe
+   loads (class set by an inline script in <head>, removed by globe.js as soon as
+   the globe is ready or cannot run), then fades the globe in. */
+html.globe-pending .footprint {
+  visibility: hidden;
+}
+
+.hero__globe-layer {
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.hero__globe-layer.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__globe-layer {
+    transition: none;
+  }
+}

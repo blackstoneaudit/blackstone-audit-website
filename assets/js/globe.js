@@ -34,17 +34,17 @@
 
   function initGlobe() {
     var footprint = document.querySelector(".footprint");
-    if (!footprint) return;
-    if (window.innerWidth < 320) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (typeof THREE === "undefined" || !hasWebGL()) return;
+    if (!footprint) return false;
+    if (window.innerWidth < 320) return false;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (typeof THREE === "undefined" || !hasWebGL()) return false;
 
     var innerContainer = footprint.parentNode; // .hero .container
     var hero = footprint.closest(".hero");
     var contentBlock = innerContainer.querySelector(".hero__inner");
     var mapImg = footprint.querySelector(".footprint__map");
     var markerEls = footprint.querySelectorAll(".footprint__marker");
-    if (!hero || !innerContainer || !mapImg || !markerEls.length) return;
+    if (!hero || !innerContainer || !mapImg || !markerEls.length) return false;
 
     var countries = [];
     markerEls.forEach(function (el, i) {
@@ -57,13 +57,28 @@
       else if (el.classList.contains("footprint__marker--sm")) tier = "sm";
       countries.push({ x: left, y: top, tier: tier, label: tooltipEl.textContent, phase: i * 0.6 });
     });
-    if (!countries.length) return;
+    if (!countries.length) return false;
 
     try {
       buildScene(footprint, hero, innerContainer, mapImg, countries);
+      return true;
     } catch (e) {
       // Any WebGL/runtime failure: leave the flat map exactly as it was.
+      return false;
     }
+  }
+
+  // The homepages hide the flat fallback map from first paint (html.globe-pending,
+  // set by a tiny inline script in <head>) so visitors never see it flash before
+  // the globe is ready. Whenever the globe can't run, hand the fallback back.
+  function releaseFallback() {
+    document.documentElement.classList.remove("globe-pending");
+  }
+
+  function start() {
+    var started = false;
+    try { started = initGlobe(); } catch (e) { started = false; }
+    if (!started) releaseFallback();
   }
 
   // `container` here is the full .hero section, not the narrower
@@ -118,7 +133,11 @@
     renderer.setSize(rect.width, rect.height);
 
     function proceed() {
-      buildWithImage(mapImg);
+      try {
+        buildWithImage(mapImg);
+      } catch (e) {
+        releaseFallback();
+      }
     }
     if (mapImg.complete && mapImg.naturalWidth) {
       proceed();
@@ -126,6 +145,7 @@
       mapImg.addEventListener("load", proceed, { once: true });
       mapImg.addEventListener("error", function () {
         // image failed to load: flat map was never touched, nothing to undo
+        releaseFallback();
       }, { once: true });
     }
 
@@ -555,8 +575,22 @@
           }).observe(container);
         }
         animate();
+
+        // Fade the finished globe in once its first frame has been drawn, so the
+        // one-off cost of compiling shaders and uploading the point cloud happens
+        // while it is still invisible. The timer covers background tabs, where
+        // animation frames are paused.
+        var fadedIn = false;
+        function fadeIn() {
+          if (fadedIn) return;
+          fadedIn = true;
+          layer.classList.add("is-ready");
+          releaseFallback();
+        }
+        requestAnimationFrame(function () { requestAnimationFrame(fadeIn); });
+        window.setTimeout(fadeIn, 1500);
     }
   }
 
-  ready(initGlobe);
+  ready(start);
 })();
