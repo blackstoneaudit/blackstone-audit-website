@@ -1612,9 +1612,6 @@ a.resource-cell:hover::before {
 
 /* ===== Standards list (ISA detail page) ===== */
 .source-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   background: var(--color-offwhite);
   border-left: 3px solid var(--color-gold);
   padding: 14px 18px;
