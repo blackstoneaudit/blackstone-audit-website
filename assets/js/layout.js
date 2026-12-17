@@ -83,7 +83,7 @@
       servicesCta: "Все услуги",
       resourcesIntro: "Стандарты и законодательство, на которых строится наша работа — международные и местные, в одном месте.",
       resourcesCta: "Все ресурсы",
-      ctaHeader: "Заказать консультацию",
+
       footerAbout: "Blackstone Audit — команда аудиторов, налоговых и юридических консультантов, которая помогает бизнесу в Узбекистане и Центральной Азии работать прозрачно и уверенно.",
       footerServices: "Услуги",
       footerCompany: "Компания",
@@ -126,7 +126,7 @@
       servicesCta: "Explore all services",
       resourcesIntro: "Standards and legislation our audit, tax and legal work is built on — international and local, in one place.",
       resourcesCta: "Browse all resources",
-      ctaHeader: "Request a Consultation",
+
       footerAbout: "Blackstone Audit is a team of audit, tax and legal advisors helping businesses in Uzbekistan and Central Asia operate transparently and with confidence.",
       footerServices: "Services",
       footerCompany: "Company",
@@ -169,7 +169,7 @@
       servicesCta: "Barcha xizmatlar",
       resourcesIntro: "Ishimiz asoslangan xalqaro va mahalliy standartlar hamda qonunchilik — bir joyda.",
       resourcesCta: "Barcha resurslar",
-      ctaHeader: "Konsultatsiya buyurtma qilish",
+
       footerAbout: "Blackstone Audit — O'zbekiston va Markaziy Osiyo biznesiga shaffof va ishonchli ishlashda yordam beruvchi audit, soliq va yuridik maslahatchilar jamoasi.",
       footerServices: "Xizmatlar",
       footerCompany: "Kompaniya",
@@ -212,13 +212,14 @@
       servicesCta: "查看全部服务",
       resourcesIntro: "我们审计、税务和法律工作所依据的国际与本地准则及法规，集中呈现。",
       resourcesCta: "浏览全部资源",
-      ctaHeader: "预约咨询",
+
       footerAbout: "Blackstone Audit 是一支由审计、税务和法律顾问组成的团队，帮助乌兹别克斯坦及中亚地区的企业透明、稳健地经营。",
       footerServices: "服务",
       footerCompany: "公司",
       footerContacts: "联系方式",
       footerRights: "版权所有。",
       footerAddress: "乌兹别克斯坦塔什干市 Lashkarbegi 街 11 号",
+      footerWechat: "微信：wxid_iwwoc5htctnb12",
       langName: "中文"
     }
   };
@@ -338,7 +339,6 @@
             '<button class="lang-switch__current" type="button" aria-haspopup="true" aria-expanded="false">' + t.langName + " ▾</button>" +
             '<div class="lang-switch__menu">' + langOptions + "</div>" +
           "</div>" +
-          '<a class="btn btn--gold" href="' + linkTo(prefix, PAGES.contact[locale]) + '">' + t.ctaHeader + "</a>" +
         "</div>" +
         '<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-menu-toggle>' +
           "<span></span><span></span><span></span>" +
@@ -384,8 +384,8 @@
           '<div>' +
             "<h3>" + t.footerContacts + "</h3>" +
             "<ul>" +
-              '<li><a href="tel:+998911625024">+998 91 162 50 24</a></li>' +
               '<li><a href="mailto:info@blackstone-audit.com">info@blackstone-audit.com</a></li>' +
+              "<li>" + (t.footerWechat || "WeChat: wxid_iwwoc5htctnb12") + "</li>" +
               "<li>" + (t.footerAddress || "11 Lashkarbegi street, Tashkent, Uzbekistan") + "</li>" +
             "</ul>" +
           "</div>" +

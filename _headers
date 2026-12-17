@@ -29,5 +29,3 @@
   Cache-Control: public, max-age=3600
 /assets/js/globe.js
   Cache-Control: public, max-age=3600
-/assets/js/contact-form.js
-  Cache-Control: public, max-age=3600
