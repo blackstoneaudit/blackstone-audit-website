@@ -2087,3 +2087,8 @@ html[lang="zh-Hans"] .hero:not(.hero--page) h1 {
   font-size: clamp(2.2rem, 4.6vw, 3.8rem);
   line-height: 1.25;
 }
+
+/* WeChat QR code on the contact page */
+.wechat-qr { margin: 14px 0 0; max-width: 200px; }
+.wechat-qr img { display: block; width: 200px; height: 200px; background: #fff; border-radius: 8px; border: 1px solid var(--color-gray-100); }
+.wechat-qr figcaption { margin-top: 8px; font-size: .85rem; line-height: 1.4; color: var(--color-gray-600); }
