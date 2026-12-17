@@ -347,10 +347,20 @@
       '<nav class="mobile-nav" data-mobile-nav aria-label="Mobile">' +
         '<div class="mobile-nav__list">' +
           '<a class="mobile-nav__link' + (active === "home" ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.home[locale]) + '">' + t.navHome + "</a>" +
-          '<a class="mobile-nav__link' + (servicesActive ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.services[locale]) + '">' + t.navServices + "</a>" +
-          '<div class="mobile-nav__sublist">' + mobileServiceLinks + "</div>" +
-          '<a class="mobile-nav__link' + (resourcesActive ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.resources[locale]) + '">' + t.navResources + "</a>" +
-          '<div class="mobile-nav__sublist">' + mobileResourceLinks + "</div>" +
+          '<div class="mobile-nav__group' + (servicesActive ? " is-open" : "") + '">' +
+            '<div class="mobile-nav__row">' +
+              '<a class="mobile-nav__link' + (servicesActive ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.services[locale]) + '">' + t.navServices + "</a>" +
+              '<button class="mobile-nav__toggle" type="button" aria-expanded="' + (servicesActive ? "true" : "false") + '" aria-controls="mnav-services" aria-label="' + t.navServices + '"></button>' +
+            "</div>" +
+            '<div class="mobile-nav__sublist" id="mnav-services">' + mobileServiceLinks + "</div>" +
+          "</div>" +
+          '<div class="mobile-nav__group' + (resourcesActive ? " is-open" : "") + '">' +
+            '<div class="mobile-nav__row">' +
+              '<a class="mobile-nav__link' + (resourcesActive ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.resources[locale]) + '">' + t.navResources + "</a>" +
+              '<button class="mobile-nav__toggle" type="button" aria-expanded="' + (resourcesActive ? "true" : "false") + '" aria-controls="mnav-resources" aria-label="' + t.navResources + '"></button>' +
+            "</div>" +
+            '<div class="mobile-nav__sublist" id="mnav-resources">' + mobileResourceLinks + "</div>" +
+          "</div>" +
           '<a class="mobile-nav__link' + (active === "about" ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.about[locale]) + '">' + t.navAbout + "</a>" +
           '<a class="mobile-nav__link' + (active === "contact" ? " is-active" : "") + '" href="' + linkTo(prefix, PAGES.contact[locale]) + '">' + t.navContact + "</a>" +
         "</div>" +
@@ -713,13 +723,52 @@
     if (headerEl) headerEl.innerHTML = buildHeader(locale, active, prefix);
     if (footerEl) footerEl.innerHTML = buildFooter(locale, prefix);
 
-    // Mobile menu toggle
+    // Mobile menu: open/close, collapsible Services/Resources groups
     var menuToggle = document.querySelector("[data-menu-toggle]");
     var mobileNav = document.querySelector("[data-mobile-nav]");
     if (menuToggle && mobileNav) {
+      var setMenu = function (open) {
+        mobileNav.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        document.documentElement.classList.toggle("nav-open", open);
+      };
       menuToggle.addEventListener("click", function () {
-        var isOpen = mobileNav.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        setMenu(!mobileNav.classList.contains("is-open"));
+      });
+      Array.prototype.forEach.call(mobileNav.querySelectorAll(".mobile-nav__toggle"), function (btn) {
+        btn.addEventListener("click", function () {
+          var group = btn.closest(".mobile-nav__group");
+          var isOpen = group.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 900 && mobileNav.classList.contains("is-open")) setMenu(false);
+      });
+    }
+
+    // Touch devices cannot hover: first tap opens a desktop dropdown, second tap follows the link
+    var navItems = document.querySelectorAll(".main-nav__item");
+    if (navItems.length && window.matchMedia("(hover: none)").matches) {
+      Array.prototype.forEach.call(navItems, function (item) {
+        item.querySelector(".main-nav__link").addEventListener("click", function (e) {
+          if (!item.classList.contains("is-open")) {
+            e.preventDefault();
+            Array.prototype.forEach.call(navItems, function (other) { other.classList.remove("is-open"); });
+            item.classList.add("is-open");
+          }
+        });
+      });
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".main-nav__item")) {
+          Array.prototype.forEach.call(navItems, function (item) { item.classList.remove("is-open"); });
+        }
       });
     }
 

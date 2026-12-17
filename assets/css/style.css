@@ -573,6 +573,16 @@ p {
 
 .mobile-nav.is-open {
   display: block;
+  /* Menu scrolls inside itself so every link stays reachable on short screens */
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.nav-open {
+  overflow: hidden;
 }
 
 .mobile-nav__list {
@@ -596,8 +606,55 @@ p {
   background: rgba(0, 0, 0, 0.2);
 }
 
+.mobile-nav__group > .mobile-nav__sublist {
+  display: none;
+}
+
+.mobile-nav__group.is-open > .mobile-nav__sublist {
+  display: block;
+}
+
+.mobile-nav__row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mobile-nav__row .mobile-nav__link {
+  flex: 1;
+  border-bottom: none;
+}
+
+.mobile-nav__toggle {
+  flex: 0 0 56px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  position: relative;
+}
+
+.mobile-nav__toggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--color-gray-300);
+  border-bottom: 2px solid var(--color-gray-300);
+  transform: translate(-50%, -70%) rotate(45deg);
+  transition: transform var(--transition);
+}
+
+.mobile-nav__toggle[aria-expanded="true"]::before {
+  transform: translate(-50%, -30%) rotate(-135deg);
+  border-color: var(--color-gold);
+}
+
 .mobile-nav__sublist .mobile-nav__link {
-  padding: 12px 0;
+  padding: 14px 0;
   border-bottom: none;
   font-weight: 500;
   font-size: 0.92rem;
