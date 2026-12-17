@@ -1,15 +1,33 @@
 # Security headers for every response.
 # CSP notes: inline <script>/<style> are used by the pages (JSON-LD, layout init,
-# a few style attributes), hence 'unsafe-inline'. Three.js comes from cdnjs and
-# is pinned with an SRI hash in the markup; fonts come from Google Fonts.
+# a few style attributes), hence 'unsafe-inline'. Fonts and Three.js are hosted
+# in /assets, so nothing is loaded from third-party origins.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
-# Static assets are not fingerprinted, so keep the cache short (1 hour): repeat
-# visits skip revalidation, but a deploy reaches visitors quickly.
-/assets/*
+# Fonts and the pinned Three.js build never change under the same file name,
+# so they can be cached for a year.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/three-r128.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Everything else under /assets is not fingerprinted, so keep the cache short
+# (1 hour): repeat visits skip revalidation, but a deploy reaches visitors
+# quickly.
+/assets/css/*
+  Cache-Control: public, max-age=3600
+/assets/img/*
+  Cache-Control: public, max-age=3600
+/assets/js/layout.js
+  Cache-Control: public, max-age=3600
+/assets/js/globe.js
+  Cache-Control: public, max-age=3600
+/assets/js/contact-form.js
   Cache-Control: public, max-age=3600

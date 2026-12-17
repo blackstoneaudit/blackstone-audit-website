@@ -8,23 +8,23 @@
   // Russian home: "/" is a server-side 301 to /en/ (see _redirects), so the
   // Russian homepage is addressed explicitly as index.html.
   var PAGES = {
-    home: { ru: "index.html", en: "en/", uz: "uz/" },
-    services: { ru: "services/", en: "en/services/", uz: "uz/services/" },
-    "audit-assurance": { ru: "services/audit-assurance.html", en: "en/services/audit-assurance.html", uz: "uz/services/audit-assurance.html" },
-    tax: { ru: "services/tax.html", en: "en/services/tax.html", uz: "uz/services/tax.html" },
-    legal: { ru: "services/legal.html", en: "en/services/legal.html", uz: "uz/services/legal.html" },
-    "accounting-outsourcing": { ru: "services/accounting-outsourcing.html", en: "en/services/accounting-outsourcing.html", uz: "uz/services/accounting-outsourcing.html" },
-    "business-registration": { ru: "services/business-registration.html", en: "en/services/business-registration.html", uz: "uz/services/business-registration.html" },
-    resources: { ru: "resources.html", en: "en/resources.html", uz: "uz/resources.html" },
+    home: { ru: "index.html", en: "en/", uz: "uz/", zh: "zh/" },
+    services: { ru: "services/", en: "en/services/", uz: "uz/services/", zh: "zh/services/" },
+    "audit-assurance": { ru: "services/audit-assurance.html", en: "en/services/audit-assurance.html", uz: "uz/services/audit-assurance.html", zh: "zh/services/audit-assurance.html" },
+    tax: { ru: "services/tax.html", en: "en/services/tax.html", uz: "uz/services/tax.html", zh: "zh/services/tax.html" },
+    legal: { ru: "services/legal.html", en: "en/services/legal.html", uz: "uz/services/legal.html", zh: "zh/services/legal.html" },
+    "accounting-outsourcing": { ru: "services/accounting-outsourcing.html", en: "en/services/accounting-outsourcing.html", uz: "uz/services/accounting-outsourcing.html", zh: "zh/services/accounting-outsourcing.html" },
+    "business-registration": { ru: "services/business-registration.html", en: "en/services/business-registration.html", uz: "uz/services/business-registration.html", zh: "zh/services/business-registration.html" },
+    resources: { ru: "resources.html", en: "en/resources.html", uz: "uz/resources.html", zh: "zh/resources.html" },
     isa: { ru: "isa-standards.html", en: "en/isa-standards.html", uz: "uz/isa-standards.html" },
     dtt: { ru: "double-taxation-treaties.html", en: "en/double-taxation-treaties.html", uz: "uz/double-taxation-treaties.html" },
     "local-audit": { ru: "local-audit-standards.html", en: "en/local-audit-standards.html", uz: "uz/local-audit-standards.html" },
     "local-accounting": { ru: "local-accounting-standards.html", en: "local-accounting-standards.html", uz: "local-accounting-standards.html" },
     ifrs: { ru: "ifrs-standards.html", en: "en/ifrs-standards.html", uz: "uz/ifrs-standards.html" },
-    nfrs: { ru: "national-reporting-standards.html", en: "en/national-reporting-standards.html", uz: "uz/national-reporting-standards.html" },
+    nfrs: { ru: "national-reporting-standards.html", en: "en/national-reporting-standards.html", uz: "uz/national-reporting-standards.html", zh: "zh/national-reporting-standards.html" },
     banks: { ru: "banks.html", en: "en/banks.html", uz: "uz/banks.html" },
-    about: { ru: "about.html", en: "en/about.html", uz: "uz/about.html" },
-    contact: { ru: "contact.html", en: "en/contact.html", uz: "uz/contact.html" }
+    about: { ru: "about.html", en: "en/about.html", uz: "uz/about.html", zh: "zh/about.html" },
+    contact: { ru: "contact.html", en: "en/contact.html", uz: "uz/contact.html", zh: "zh/contact.html" }
   };
 
   var SERVICE_ORDER = ["audit-assurance", "tax", "legal", "accounting-outsourcing", "business-registration"];
@@ -176,6 +176,50 @@
       footerContacts: "Aloqa",
       footerRights: "Barcha huquqlar himoyalangan.",
       langName: "UZ"
+    },
+    zh: {
+      brandTag: "审计 · 税务 · 法律",
+      navHome: "首页",
+      navServices: "服务",
+      navResources: "资源",
+      navAbout: "关于我们",
+      navContact: "联系我们",
+      services: {
+        "audit-assurance": "审计与鉴证",
+        tax: "税务服务",
+        legal: "法律服务",
+        "accounting-outsourcing": "会计与外包服务",
+        "business-registration": "公司注册"
+      },
+      resourceItems: {
+        isa: "国际审计准则（ISA）",
+        ifrs: "国际财务报告准则（IFRS）",
+        iesba: "IESBA 职业道德守则",
+        nfrs: "乌兹别克斯坦国家财务报告准则（NFRS）",
+        "local-audit": "乌兹别克斯坦审计法规文件",
+        "local-accounting": "乌兹别克斯坦会计法规文件",
+        "tax-code": "乌兹别克斯坦税法典",
+        "labor-code": "乌兹别克斯坦劳动法典",
+        dtt: "避免双重征税协定",
+        banks: "乌兹别克斯坦银行"
+      },
+      resourceGroups: {
+        international: "国际准则",
+        local: "本地法规",
+        reference: "参考资料与名录"
+      },
+      servicesIntro: "审计、税务、法律、会计与公司注册——一个团队，五大服务领域，助力您的企业在乌兹别克斯坦稳健经营。",
+      servicesCta: "查看全部服务",
+      resourcesIntro: "我们审计、税务和法律工作所依据的国际与本地准则及法规，集中呈现。",
+      resourcesCta: "浏览全部资源",
+      ctaHeader: "预约咨询",
+      footerAbout: "Blackstone Audit 是一支由审计、税务和法律顾问组成的团队，帮助乌兹别克斯坦及中亚地区的企业透明、稳健地经营。",
+      footerServices: "服务",
+      footerCompany: "公司",
+      footerContacts: "联系方式",
+      footerRights: "版权所有。",
+      footerAddress: "乌兹别克斯坦塔什干市 Lashkarbegi 街 11 号",
+      langName: "中文"
     }
   };
 
@@ -204,7 +248,9 @@
   // A resource item's href is either an internal, locale/prefix-aware PAGES
   // entry, or a literal external/placeholder URL that's the same in every locale.
   function resourceHref(item, locale, prefix) {
-    return item.kind === "internal" ? linkTo(prefix, PAGES[item.id][locale]) : item.href;
+    if (item.kind !== "internal") return item.href;
+    var target = PAGES[item.id][locale] !== undefined ? PAGES[item.id][locale] : PAGES[item.id].en;
+    return linkTo(prefix, target);
   }
 
   function resourceExtraAttrs(item) {
@@ -254,12 +300,12 @@
       return '<a class="mobile-nav__link" href="' + resourceHref(item, locale, prefix) + '"' + resourceExtraAttrs(item) + '>' + t.resourceItems[item.id] + "</a>";
     }).join("");
 
-    var langOptions = ["ru", "en", "uz"].map(function (loc) {
+    var langOptions = ["ru", "en", "uz", "zh"].map(function (loc) {
       var target = PAGES[active] && PAGES[active][loc] !== undefined ? PAGES[active][loc] : PAGES.home[loc];
       return '<a class="lang-switch__option' + (loc === locale ? " is-active" : "") + '" href="' + linkTo(prefix, target) + '">' + I18N[loc].langName + "</a>";
     }).join("");
 
-    var mobileLangLinks = ["ru", "en", "uz"].map(function (loc) {
+    var mobileLangLinks = ["ru", "en", "uz", "zh"].map(function (loc) {
       var target = PAGES[active] && PAGES[active][loc] !== undefined ? PAGES[active][loc] : PAGES.home[loc];
       return '<a class="' + (loc === locale ? "is-active" : "") + '" href="' + linkTo(prefix, target) + '">' + I18N[loc].langName + "</a>";
     }).join("");
@@ -340,7 +386,7 @@
             "<ul>" +
               '<li><a href="tel:+998911625024">+998 91 162 50 24</a></li>' +
               '<li><a href="mailto:info@blackstone-audit.com">info@blackstone-audit.com</a></li>' +
-              "<li>11 Lashkarbegi street, Tashkent, Uzbekistan</li>" +
+              "<li>" + (t.footerAddress || "11 Lashkarbegi street, Tashkent, Uzbekistan") + "</li>" +
             "</ul>" +
           "</div>" +
         "</div>" +

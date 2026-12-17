@@ -21,6 +21,12 @@
       email: "Yaroqli elektron pochta manzilini kiriting",
       success: "Rahmat! So'rovingiz yuborildi, tez orada siz bilan bog'lanamiz.",
       error: "So'rovni yuborib bo'lmadi. Iltimos, quyidagi havola orqali to'g'ridan-to'g'ri yozing."
+    },
+    zh: {
+      required: "此为必填项",
+      email: "请输入有效的电子邮箱地址",
+      success: "感谢您！您的咨询已提交，我们将尽快与您联系。",
+      error: "提交失败。请通过下方链接直接给我们发送邮件。"
     }
   };
 
