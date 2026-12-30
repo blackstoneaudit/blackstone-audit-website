@@ -23,6 +23,7 @@
     ifrs: { ru: "ifrs-standards.html", en: "en/ifrs-standards.html", uz: "uz/ifrs-standards.html" },
     nfrs: { ru: "national-reporting-standards.html", en: "en/national-reporting-standards.html", uz: "uz/national-reporting-standards.html", zh: "zh/national-reporting-standards.html" },
     banks: { ru: "banks.html", en: "en/banks.html", uz: "uz/banks.html" },
+    leg: { ru: "leg.html", uz: "uz/leg.html" },
     about: { ru: "about.html", en: "en/about.html", uz: "uz/about.html", zh: "zh/about.html" },
     contact: { ru: "contact.html", en: "en/contact.html", uz: "uz/contact.html", zh: "zh/contact.html" }
   };
@@ -42,7 +43,8 @@
     { id: "tax-code", kind: "external", href: "https://lex.uz/docs/-4674902", group: "local" },
     { id: "labor-code", kind: "external", href: "https://lex.uz/ru/docs/-6257288", group: "local" },
     { id: "dtt", kind: "internal", group: "reference" },
-    { id: "banks", kind: "internal", group: "reference" }
+    { id: "banks", kind: "internal", group: "reference" },
+    { id: "leg", kind: "internal", group: "reference", locales: ["ru", "uz"] }
   ];
   var RESOURCE_ORDER = RESOURCE_ITEMS.map(function (item) { return item.id; });
   var RESOURCE_GROUP_ORDER = ["international", "local", "reference"];
@@ -72,7 +74,8 @@
         "tax-code": "Налоговый кодекс РУз",
         "labor-code": "Трудовой кодекс РУз",
         dtt: "Соглашения об избежании двойного налогообложения",
-        banks: "Банки Узбекистана"
+        banks: "Банки Узбекистана",
+        leg: "Leg.Uz — правовая база"
       },
       resourceGroups: {
         international: "Международные стандарты",
@@ -158,7 +161,8 @@
         "tax-code": "O'zR Soliq kodeksi",
         "labor-code": "O'zR Mehnat kodeksi",
         dtt: "Ikki yoqlama soliqqa tortish bitimlari",
-        banks: "O'zbekiston banklari"
+        banks: "O'zbekiston banklari",
+        leg: "Leg.Uz — huquqiy baza"
       },
       resourceGroups: {
         international: "Xalqaro standartlar",
@@ -254,6 +258,11 @@
     return linkTo(prefix, target);
   }
 
+  // Some resources exist only in certain languages
+  function shownIn(item, locale) {
+    return !item.locales || item.locales.indexOf(locale) !== -1;
+  }
+
   function resourceExtraAttrs(item) {
     return item.kind === "external" ? ' target="_blank" rel="noopener"' : "";
   }
@@ -272,7 +281,7 @@
       '<div class="nav-panel__list">' + servicesList + "</div>";
 
     var resourceGroups = RESOURCE_GROUP_ORDER.map(function (group) {
-      var itemsInGroup = RESOURCE_ITEMS.filter(function (item) { return item.group === group; }).map(function (item) {
+      var itemsInGroup = RESOURCE_ITEMS.filter(function (item) { return item.group === group && shownIn(item, locale); }).map(function (item) {
         return '<a href="' + resourceHref(item, locale, prefix) + '"' + resourceExtraAttrs(item) + '>' + t.resourceItems[item.id] + "</a>";
       }).join("");
       return (
@@ -297,7 +306,7 @@
       return '<a class="mobile-nav__link" href="' + linkTo(prefix, PAGES[id][locale]) + '">' + t.services[id] + "</a>";
     }).join("");
 
-    var mobileResourceLinks = RESOURCE_ITEMS.map(function (item) {
+    var mobileResourceLinks = RESOURCE_ITEMS.filter(function (item) { return shownIn(item, locale); }).map(function (item) {
       return '<a class="mobile-nav__link" href="' + resourceHref(item, locale, prefix) + '"' + resourceExtraAttrs(item) + '>' + t.resourceItems[item.id] + "</a>";
     }).join("");
 

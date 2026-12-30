@@ -27,5 +27,15 @@
   Cache-Control: public, max-age=3600
 /assets/js/layout.js
   Cache-Control: public, max-age=3600
+/assets/js/leg.js
+  Cache-Control: public, max-age=3600
+/assets/js/leg-data.js
+  Cache-Control: public, max-age=3600
+/assets/js/leg-doc.js
+  Cache-Control: public, max-age=3600
+# Plain text fragments loaded by leg-doc.html: not pages of their own
+/assets/leg/*
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
 /assets/js/globe.js
   Cache-Control: public, max-age=3600
